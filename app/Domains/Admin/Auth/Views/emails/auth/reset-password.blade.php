@@ -1,0 +1,19 @@
+@extends('Auth::emails.layouts.admin')
+
+@section('email-content')
+
+    <h4 style="font-family: 'Barlow', sans-serif; color: #2D4379; font-weight: 700; font-size: 18px;margin-top: 0;margin-bottom: 20px;">Dear {{ $name ?? "" }}</h4>
+    <p style="font-size: 15px;line-height: 20px;font-weight: 400;font-family: 'Nunito Sans', sans-serif;color: #2D4379;margin-bottom: 16px;">You are receiving this email because we received a password reset request for your account</p>
+    <p style="font-size: 15px;line-height: 20px;font-weight: 400;font-family: 'Nunito Sans', sans-serif;color: #2D4379;margin-bottom: 10px;">Please click on the link below to reset your password and get access to your account :</p>
+
+    <a href="{{ $reset_password_url }}" style="font-family: 'Barlow', sans-serif; color:#fff;font-size: 15px;line-height: 20px;border-radius: 8px;background-color: #00509d; padding: 10px 20px;display: inline-block;text-decoration: none;margin-bottom: 20px;">Reset Password</a>
+
+    <p style="font-size: 15px;line-height: 20px;font-weight: 400;font-family: 'Nunito Sans', sans-serif;color: #2D4379;margin-bottom: 22px;"> If you're having trouble clicking the "Reset Password" button, copy and paste the URL below into your web browser: <span style="display: block;color: #00509d;">{{ $reset_password_url }}</span></p>
+
+    <div class="regards" style="font-family: 'Barlow', sans-serif; color: #2D4379; line-height: 10.5px; font-weight: 700; font-size: 18px;">
+        Regards,
+        <span style="font-size: 15px;line-height: 20px;font-weight: 400;font-family: 'Nunito Sans', sans-serif;color: #2D4379;display: block;margin-top: 8px;">{{ getSetting('site_title') ? getSetting('site_title') : config('app.name') }}</span>
+    </div>
+
+@endsection
+ 
